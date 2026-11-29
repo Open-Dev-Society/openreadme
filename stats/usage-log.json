@@ -1,11 +1,5 @@
 [
   {
-    "hashedUsername": "6300735261a7",
-    "actualUsername": "suuumans",
-    "timestamp": "2026-08-23T01:25:23.480Z",
-    "date": "2026-08-23"
-  },
-  {
     "hashedUsername": "85b06c1e5c7e",
     "actualUsername": "mayo-byte07",
     "timestamp": "2026-08-23T01:25:44.931Z",
@@ -5997,6 +5991,12 @@
     "hashedUsername": "16b442ba9ce4",
     "actualUsername": "costiash",
     "timestamp": "2026-11-29T06:03:23.472Z",
+    "date": "2026-11-29"
+  },
+  {
+    "hashedUsername": "ae60a922d432",
+    "actualUsername": "ErpanOmer",
+    "timestamp": "2026-11-29T06:03:28.114Z",
     "date": "2026-11-29"
   }
 ]
