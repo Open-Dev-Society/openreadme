@@ -1,11 +1,5 @@
 [
   {
-    "hashedUsername": "d276630b7ec4",
-    "actualUsername": "shadcn",
-    "timestamp": "2026-08-23T01:33:01.533Z",
-    "date": "2026-08-23"
-  },
-  {
     "hashedUsername": "c844c4585a83",
     "actualUsername": "Thegamerprogrammer",
     "timestamp": "2026-08-23T01:33:26.986Z",
@@ -5997,6 +5991,12 @@
     "hashedUsername": "b4c0eb07df37",
     "actualUsername": "satyam-umrao",
     "timestamp": "2026-12-06T06:10:29.991Z",
+    "date": "2026-12-06"
+  },
+  {
+    "hashedUsername": "6444acb7793c",
+    "actualUsername": "Spidy-Sudhir",
+    "timestamp": "2026-12-06T06:10:34.842Z",
     "date": "2026-12-06"
   }
 ]
