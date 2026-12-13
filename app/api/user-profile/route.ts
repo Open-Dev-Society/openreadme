@@ -3,6 +3,9 @@ import fs from "fs";
 import path from "path";
 import crypto from "crypto";
 import { Octokit } from "@octokit/rest";
+// Bundled at build time: a Worker has no project files on disk to read. Saves still commit to GitHub (below).
+import bundledMapping from "@/data/user-mapping.json";
+import bundledProfiles from "@/data/user-profiles.json";
 
 const USER_PROFILES_PATH = path.join(process.cwd(), "data", "user-profiles.json");
 const USER_MAPPING_PATH = path.join(process.cwd(), "data", "user-mapping.json");
@@ -26,8 +29,7 @@ type UserMapping = Record<string, string>;
 // Helper function to read user mapping
 function readUserMapping(): UserMapping {
   try {
-    const data = fs.readFileSync(USER_MAPPING_PATH, "utf-8");
-    return JSON.parse(data);
+    return structuredClone(bundledMapping);
   } catch (error) {
     console.error("Error reading user mapping:", error);
     return {};
@@ -37,8 +39,7 @@ function readUserMapping(): UserMapping {
 // Helper function to read user profiles
 function readUserProfiles(): UserProfiles {
   try {
-    const data = fs.readFileSync(USER_PROFILES_PATH, "utf-8");
-    return JSON.parse(data);
+    return structuredClone(bundledProfiles) as UserProfiles;
   } catch (error) {
     console.error("Error reading user profiles:", error);
     return {};

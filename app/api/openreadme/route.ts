@@ -10,6 +10,7 @@ import React from 'react';
 import { staticThemes, themeBackgrounds } from '@/themes/static';
 import { asciiPortrait } from '@/utils/ascii-portrait';
 import { Octokit } from '@octokit/rest';
+import { launchBrowser } from '@/lib/browser';
 
 export const maxDuration = 45;
 
@@ -660,41 +661,10 @@ export async function POST(req: NextRequest) {
 
         // Launch browser and capture screenshot
         console.log('🚀 Starting browser launch...');
-        const isProduction = process.env.NODE_ENV === 'production';
-        const isVercel = !!process.env.VERCEL;
-        console.log(`Environment: ${isProduction ? 'production' : 'development'}, Vercel: ${isVercel}`);
 
         let browser: any;
         try {
-            if (isVercel || isProduction) {
-                console.log('📦 Loading Chromium for production...');
-                const chromium = await import('@sparticuz/chromium');
-                const puppeteerCore = await import('puppeteer-core');
-                browser = await puppeteerCore.default.launch({
-                    args: chromium.default.args,
-                    defaultViewport: { width: 1400, height: 1800 },
-                    executablePath: await chromium.default.executablePath(),
-                    headless: true,
-                });
-                console.log('✅ Chromium browser launched successfully');
-            } else {
-                console.log('💻 Loading Puppeteer for development...');
-                const puppeteerLocal = await import('puppeteer');
-                browser = await puppeteerLocal.default.launch({
-                    args: [
-                        '--no-sandbox',
-                        '--disable-setuid-sandbox',
-                        '--disable-dev-shm-usage',
-                        '--disable-accelerated-2d-canvas',
-                        '--no-first-run',
-                        '--no-zygote',
-                        '--disable-gpu'
-                    ],
-                    defaultViewport: { width: 1400, height: 1800 },
-                    headless: true,
-                });
-                console.log('✅ Local Puppeteer browser launched successfully');
-            }
+            browser = await launchBrowser();
 
             console.log('📄 Creating new page...');
             const page = await browser.newPage();
@@ -704,7 +674,7 @@ export async function POST(req: NextRequest) {
             await page.setContent(themedHtml, { waitUntil: "networkidle0" });
 
             console.log('📸 Taking screenshot...');
-            const screenshot = await page.screenshot({ type: "png", fullPage: true }) as Buffer;
+            const screenshot = Buffer.from(await page.screenshot({ type: "png", fullPage: true }));
             console.log(`✅ Screenshot captured: ${screenshot.length} bytes`);
 
             await browser.close();
@@ -763,6 +733,8 @@ export async function POST(req: NextRequest) {
             }
         } catch (browserError: any) {
             console.error("💥 Browser error:", browserError);
+            // A Browser Rendering session left open keeps billing browser time until it times out.
+            await browser?.close().catch(() => {});
             return new NextResponse(JSON.stringify({
                 error: "Browser initialization failed",
                 message: browserError instanceof Error ? browserError.message : String(browserError),

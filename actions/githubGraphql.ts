@@ -32,6 +32,8 @@ export async function githubGraphql({
                 Authorization: `Bearer ${token}`,
                 Accept: "application/vnd.github+json",
                 "Content-Type": "application/json",
+                // GitHub rejects requests without a User-Agent (403); a Worker's fetch sends none.
+                "User-Agent": "OpenReadme",
             },
             body: JSON.stringify({ query, variables }),
         });

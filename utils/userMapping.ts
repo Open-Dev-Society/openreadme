@@ -1,12 +1,13 @@
 import fs from 'fs/promises';
 import path from 'path';
+// Bundled at build time: a Worker has no project files on disk to read.
+import bundledMapping from '@/data/user-mapping.json';
 
 const MAPPING_FILE = path.join(process.cwd(), 'data', 'user-mapping.json');
 
 export async function getHashedUsername(username: string): Promise<string | null> {
     try {
-        const data = await fs.readFile(MAPPING_FILE, 'utf-8');
-        const mapping = JSON.parse(data);
+        const mapping: Record<string, string> = bundledMapping;
         return mapping[username.toLowerCase()] || null;
     } catch (error) {
         return null;
