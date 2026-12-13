@@ -38,6 +38,6 @@ jobs:
       - name: Generate profile images
         env:
           MAPPINGS: ${{ steps.user-mappings.outputs.mappings }}
-          API_URL: https://openreadme.vercel.app/api/openreadme
+          API_URL: https://openreadme.opendevsociety.org/api/openreadme
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node generate-images.js
