@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const API_URL = process.env.API_URL || 'https://openreadme.vercel.app/api/openreadme';
+const API_URL = process.env.API_URL || 'https://openreadme.opendevsociety.org/api/openreadme';
 // Every image costs the API a headless browser launch, so this is the real throttle.
 // Turn it down if the API starts timing out or returning 429.
 const CONCURRENCY = Number(process.env.CONCURRENCY) || 6;
