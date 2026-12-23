@@ -742,5 +742,13 @@
     "twitterUsername": "",
     "linkedinUsername": "",
     "portfolioUrl": ""
+  },
+  "Bernas-Ernesto": {
+    "name": "ERNESTO P. BERNAS III",
+    "githubUsername": "Bernas-Ernesto",
+    "profilePic": "",
+    "twitterUsername": "",
+    "linkedinUsername": "",
+    "portfolioUrl": "bernas-ernesto.vercel.app"
   }
 }
